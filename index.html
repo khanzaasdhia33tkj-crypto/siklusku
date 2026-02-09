@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SiklusKu - Pelacak Menstruasi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>SiklusKu 💕</h1>
+    <p>Pelacak Menstruasi Digital</p>
+  </header>
+
+  <main id="loginPage">
+    <h2 style="text-align: center; margin-top: 0;">Halo, Cantik! ✨</h2>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Masuk ke Akun</button>
+    <button class="btn-secondary" onclick="register()">Daftar Akun Baru</button>
+  </main>
+
+  <div id="mainApp">
+    <main id="tab-hari-ini">
+      <h2 id="greetingText" style="margin-top: 0;">Hai!</h2>
+      <div class="status-card" id="statusCard"></div>
+    </main>
+
+    <main id="tab-kalender">
+      <div class="calendar-header">
+        <button class="btn-nav" onclick="changeMonth(-1)">❮</button>
+        <h4 id="monthYearDisplay"></h4>
+        <button class="btn-nav" onclick="changeMonth(1)">❯</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-weight: 700; color: #ffb6c1; font-size: 0.75rem; margin-bottom: 10px;">
+        <div>MIN</div><div>SEN</div><div>SEL</div><div>RAB</div><div>KAM</div><div>JUM</div><div>SAB</div>
+      </div>
+      <div id="calendar" class="calendar"></div>
+    </main>
+
+    <main id="tab-pengaturan">
+      <h2 style="margin-top: 0;">Pengaturan ⚙️</h2>
+      <div style="display: flex; gap: 15px;">
+        <div style="flex:1">
+          <label>Rata Siklus:</label>
+          <input type="number" id="cycleLength" value="28" onchange="updateSettings()" />
+        </div>
+        <div style="flex:1">
+          <label>Lama Haid:</label>
+          <input type="number" id="periodLength" value="5" onchange="updateSettings()" />
+        </div>
+      </div>
+      <button class="btn-secondary" onclick="resetHistory()" style="margin-top:2.5rem; background:#fff1f0; color:#ff4d4f; border: 1px solid #ffa39e;">Hapus Semua Riwayat</button>
+      <button onclick="logout()" style="background:#f5f5f5; color:#666;">Keluar Aplikasi</button>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="showTab('hari-ini')">
+        <span class="nav-icon">🌸</span>
+        <span>Hari ini</span>
+      </button>
+      <button class="nav-item" onclick="showTab('kalender')">
+        <span class="nav-icon">📅</span>
+        <span>Kalender</span>
+      </button>
+      <button class="nav-item" onclick="showTab('pengaturan')">
+        <span class="nav-icon">⚙️</span>
+        <span>Atur</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="actionModal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <h3 id="modalDateTitle" style="margin-top:0; color: #ff6fa3;">Tanggal</h3>
+      <div id="modalActions"></div>
+      <button class="btn-secondary" onclick="closeModal()" style="margin-top: 15px;">Tutup</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
